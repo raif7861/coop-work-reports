@@ -56,68 +56,40 @@
       from { transform: translateX(-50%); }
       to { transform: translateX(0); }
     }
-    .hero .qa-explorer {
-      min-width: 0;
-      padding: clamp(.85rem, 3vw, 1.5rem);
-      color: var(--ink);
-      background: #eef4f8;
-      border: 1px solid #d4e2eb;
-      border-radius: 1rem;
-    }
-    .qa-explorer legend {
-      padding: 0 .4rem;
-      font-size: .83rem;
-      font-weight: 700;
-    }
-    .qa-controls {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: .25rem;
-      padding: .25rem;
-      border-radius: .62rem;
-      background: #dce8f0;
-    }
-    .qa-controls input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-    }
-    .qa-controls label {
-      cursor: pointer;
-      padding: .4rem .16rem;
-      color: #28445b;
-      text-align: center;
-      border-radius: .44rem;
-      font-size: clamp(.74rem, 2.5vw, .95rem);
-      font-weight: 700;
-    }
-    .qa-controls input:checked + label { color: #fff; background: #234b6b; }
-    .qa-controls input:focus-visible + label { outline: 2px solid #94531d; outline-offset: 2px; }
-    .qa-panel { display: none; margin-top: .8rem; }
-    .qa-explorer:has(#qa-compare:checked) #qa-compare-panel,
-    .qa-explorer:has(#qa-review:checked) #qa-review-panel,
-    .qa-explorer:has(#qa-verify:checked) #qa-verify-panel { display: block; }
-    .qa-panel p { margin: .55rem 0 0; font-size: .85rem; line-height: 1.55; }
-    .qa-example {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .5rem;
-      margin: 0;
-    }
-    .qa-example > div { padding: .55rem; background: #fff; border: 1px solid #d3e0eb; border-radius: .5rem; }
-    .qa-example dt { color: #45596b; font-size: .7rem; line-height: 1.4; }
-    .qa-example dd { margin: .16rem 0 0; font-size: .81rem; line-height: 1.4; font-weight: 700; }
-    .qa-example .qa-flag { color: #9d331b; }
-    .qa-example .qa-pass { color: #206044; }
-    .qa-explorer .qa-note { display: block; margin-top: .7rem; color: #46586a; font-size: .72rem; }
-    @media (prefers-reduced-motion: no-preference) {
-      .report-section.just-arrived .section-body { animation: fall-section-in .45s ease-out both; }
-      .qa-explorer:has(input:checked) .qa-panel { animation: fall-section-in .2s ease-out both; }
-      @keyframes fall-section-in {
-        from { opacity: .68; transform: translateY(8px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
+    .qa-explorer { min-width:0; background:#f1f5f9; border:1px solid #d4dee7; border-radius:18px; padding:clamp(12px,2vw,24px); font-size:15px; line-height:1.45; color:#182d40 }
+    .qa-explorer * { box-sizing:border-box }
+    .qa-explorer button { cursor:pointer; font:inherit; border:0; border-radius:8px; padding:10px 13px; color:#fff; background:#183d60; font-weight:bold }
+    .qa-explorer button:hover { filter:brightness(1.15) }
+    .qa-explorer button:focus-visible { outline:3px solid #b14a0c; outline-offset:2px }
+    .qa-explorer button:disabled { opacity:.52; cursor:default }
+    .qa-explorer .lab-title { margin:0 0 12px; font-size:21px; letter-spacing:-.5px }
+    .lab-steps { display:flex; gap:5px; margin:0 0 14px; padding:0; list-style:none }
+    .lab-steps li { flex:1; border-bottom:3px solid #c5d2df; padding-bottom:6px; color:#52616d; font-size:13px }
+    .lab-steps [aria-current] { color:#943b08; border-color:#e7600d; font-weight:bold }
+    .lab-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0 }
+    .lab-screen { overflow:hidden; border-radius:10px; border:1px solid #cad6e1; background:white }
+    .lab-screen b { display:block; padding:8px 10px; font-size:12px; color:white; background:#24394d }
+    .lab-screen:nth-child(2) b { background:#475d76 }
+    .lab-screen strong { display:block; padding:10px 6px; text-align:center; font-size:clamp(13px,1.1vw,17px); background:#ffdc24; color:#17202b }
+    .lab-screen span { display:block; margin:10px 8px; font-size:13px; line-height:1.35; overflow-wrap:anywhere }
+    .lab-screen .lab-link { color:#1b5685; text-decoration:underline; font-weight:bold }
+    .lab-art { height:80px; background:#fff7d6; display:grid; place-items:center }
+    .lab-phone { width:36px; height:62px; border-radius:8px; border:3px solid #202f40; background:linear-gradient(140deg,#badfff,#5484bb); display:grid; place-items:center; font:bold 10px Arial; color:#142639; transform:rotate(10deg); box-shadow:5px 4px 0 #edbc23 }
+    .lab-phone::after { content:"eSIM"; background:white; padding:3px 2px; border-radius:3px }
+    .lab-art.missing { color:#6e5943; font-size:12px; text-align:center; background:repeating-linear-gradient(135deg,#fafafa,#fafafa 6px,#eee 6px,#eee 7px) }
+    .lab-check { display:flex; align-items:center; gap:9px; padding:7px 3px; cursor:pointer; font-size:14px }
+    .lab-check input { accent-color:#183d60; width:18px; height:18px; margin:0; flex:none }
+    .lab-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 }
+    .lab-actions .quiet { background:transparent; color:#235681; padding-inline:6px }
+    .lab-hint { display:block; color:#4e6171; font-size:12px }
+    .lab-result { margin:10px 0; background:white; padding:12px; border-radius:9px; border-left:4px solid #be5214 }
+    .lab-result.pass { border-color:#13845a }
+    .lab-result strong { display:block; margin-bottom:4px }
+    .qa-explorer [hidden] { display:none }
+    .lab-stage:focus { outline:none }
+    @media (prefers-reduced-motion:no-preference) {
+      .lab-stage:not([hidden]), .report-section.just-arrived .section-body { animation:fall-section-in .35s ease-out both }
+      @keyframes fall-section-in { from { opacity:.6; transform:translateY(8px) } to { opacity:1; transform:none } }
     }
     @media (prefers-reduced-motion: reduce) {
       .brand-group[aria-hidden="true"] { display: none; }
@@ -170,39 +142,58 @@
         <p class="intro">I continued at Freedom Mobile in the fall and built a way to compare live and rebuilt Videotron pages before they went public.</p>
         <a class="read-link" href="#report">Read my work-term report <span aria-hidden="true">↓</span></a>
       </div>
-      <fieldset class="qa-explorer">
-        <legend>Try the migration QA workflow</legend>
-        <div class="qa-controls">
-          <input type="radio" name="qa-stage" id="qa-compare" aria-controls="qa-compare-panel" checked>
-          <label for="qa-compare">Compare</label>
-          <input type="radio" name="qa-stage" id="qa-review" aria-controls="qa-review-panel">
-          <label for="qa-review">Review</label>
-          <input type="radio" name="qa-stage" id="qa-verify" aria-controls="qa-verify-panel">
-          <label for="qa-verify">Verify</label>
+      <section class="qa-explorer" aria-labelledby="lab-title">
+        <h2 class="lab-title" id="lab-title">Try a migration check</h2>
+        <ol class="lab-steps" aria-label="QA stages">
+          <li aria-current="step">Compare</li><li>Review</li><li>Verify</li>
+        </ol>
+        <div id="lab-pages" class="lab-pair">
+          <div class="lab-screen">
+            <b>Reference</b>
+            <strong>Activate an eSIM</strong>
+            <div class="lab-art" role="img" aria-label="Phone illustration"><div class="lab-phone"></div></div>
+            <span>Connect to the Internet first.</span>
+            <span class="lab-link">Set up your eSIM →</span>
+          </div>
+          <div class="lab-screen">
+            <b id="lab-version">Staging</b>
+            <strong>Activate an eSIM</strong>
+            <div id="lab-image" class="lab-art missing">Image unavailable</div>
+            <span>Connect to<br> the Internet first.</span>
+            <span class="lab-link" id="lab-copy">Set up your SIM →</span>
+          </div>
         </div>
-        <div class="qa-panel" id="qa-compare-panel">
-          <dl class="qa-example">
-            <div><dt>Live page</dt><dd>Product image loads</dd></div>
-            <div><dt>Drupal staging</dt><dd class="qa-flag">Product image missing</dd></div>
-          </dl>
-          <p>Playwright opens both versions and records the differences for review.</p>
+        <div class="lab-stage" tabindex="-1">
+          <strong>Which changes would you report?</strong>
+          <div class="lab-hint">Keep the same instructions and images. Text may wrap differently.</div>
+          <label class="lab-check"><input type="checkbox" id="issue-image">Phone illustration is missing</label>
+          <label class="lab-check"><input type="checkbox" id="issue-wrap">Sentence wraps to a second line</label>
+          <label class="lab-check"><input type="checkbox" id="issue-link">Setup link says SIM instead of eSIM</label>
+          <div class="lab-actions"><button id="lab-review" type="button">Review findings →</button></div>
         </div>
-        <div class="qa-panel" id="qa-review-panel">
-          <dl class="qa-example">
-            <div><dt>Minor line wrap</dt><dd>Expected difference</dd></div>
-            <div><dt>Missing image</dt><dd class="qa-flag">Document in Jira</dd></div>
-          </dl>
-          <p>Include the page, what should load, and what actually appeared in staging.</p>
+        <div class="lab-stage" tabindex="-1" hidden>
+          <strong id="lab-score"></strong>
+          <div class="lab-result" id="lab-feedback"></div>
+          <div class="lab-actions">
+            <button type="button" id="lab-fix">Apply sample fix →</button>
+            <button type="button" class="quiet" id="lab-back">Edit findings</button>
+          </div>
         </div>
-        <div class="qa-panel" id="qa-verify-panel">
-          <dl class="qa-example">
-            <div><dt>Before the fix</dt><dd class="qa-flag">Image missing</dd></div>
-            <div><dt>After the fix</dt><dd class="qa-pass">Image loads</dd></div>
-          </dl>
-          <p>Run the same check again to confirm the image now loads in staging.</p>
+        <div class="lab-stage" tabindex="-1" hidden>
+          <strong id="lab-question">Can this page pass the recheck?</strong>
+          <div class="lab-actions" id="lab-decisions">
+            <button type="button" id="lab-pass">Pass</button>
+            <button type="button" id="lab-reopen">Reopen issue</button>
+          </div>
+          <div id="lab-outcome" role="status"></div>
+          <div class="lab-actions">
+            <button type="button" id="lab-next" hidden>Apply remaining fix →</button>
+            <button type="button" class="quiet" id="lab-reset">Start over</button>
+          </div>
         </div>
-        <small class="qa-note">Illustrative example using mock data</small>
-      </fieldset>
+        <small class="lab-hint">Simulated pages and defects. Inspired by <a href="https://www.videotron.com/en/support/mobile/setup-services/activate-esim-card" target="_blank" rel="noopener noreferrer">Videotron’s eSIM guide ↗</a>.</small>
+      </section>
+
     </section>
     <div class="report-layout" id="report">
       <aside>
@@ -277,6 +268,89 @@
     <a href="index.html">Summer report →</a>
   </footer>
   <script>
+    const lab = document.querySelector('.qa-explorer');
+    const get = id => lab.querySelector('#' + id);
+    const stages = lab.querySelectorAll('.lab-stage');
+    const steps = lab.querySelectorAll('.lab-steps li');
+    const originalPages = get('lab-pages').innerHTML;
+
+    function showStage(index) {
+      stages.forEach((stage, i) => {
+        stage.hidden = i !== index;
+        if (i === index) steps[i].setAttribute('aria-current', 'step');
+        else steps[i].removeAttribute('aria-current');
+      });
+      stages[index].focus({preventScroll: true});
+      lab.scrollIntoView({block: 'nearest'});
+    }
+
+    get('lab-review').onclick = () => {
+      const image = get('issue-image').checked;
+      const link = get('issue-link').checked;
+      const wrap = get('issue-wrap').checked;
+      const count = Number(image) + Number(link);
+      get('lab-score').textContent = count + ' of 2 defects found' + (wrap ? ' · 1 false positive' : '');
+      const feedback = get('lab-feedback');
+      feedback.classList.toggle('pass', count === 2 && !wrap);
+      feedback.textContent = [
+        image ? 'You caught the missing illustration.' : 'Check the missing phone illustration.',
+        link ? 'You caught the incorrect setup label.' : 'The setup link lost the “e” in eSIM.',
+        'The line break is fine because the words are identical.'
+      ].join(' ');
+      showStage(1);
+    };
+    get('lab-back').onclick = () => showStage(0);
+    get('lab-fix').onclick = () => {
+      const image = get('lab-image');
+      image.classList.remove('missing');
+      image.setAttribute('role', 'img');
+      image.setAttribute('aria-label', 'Phone illustration');
+      image.replaceChildren(lab.querySelector('.lab-phone').cloneNode(true));
+      get('lab-version').textContent = 'Staging · Fix 1';
+      showStage(2);
+    };
+
+    function verify(approved) {
+      const matches = get('lab-copy').textContent === lab.querySelector('.lab-link').textContent;
+      const result = get('lab-outcome');
+      result.className = 'lab-result';
+      if (approved !== matches) {
+        result.textContent = matches
+          ? 'Check again. The image and setup label now match. Only the line break differs.'
+          : 'Look at the setup link again. The illustration is back, but the link still says SIM.';
+        return;
+      }
+      result.classList.add('pass');
+      result.textContent = matches
+        ? 'Verified. Both defects are fixed, and the line break is acceptable.'
+        : 'Correct. Reopen the ticket for the incorrect setup label. The image fix passed.';
+      get('lab-decisions').hidden = true;
+      get('lab-next').hidden = matches;
+      get('lab-question').textContent = matches ? 'Recheck complete' : 'One issue remains';
+      get(matches ? 'lab-reset' : 'lab-next').focus();
+    }
+    get('lab-pass').onclick = () => verify(true);
+    get('lab-reopen').onclick = () => verify(false);
+    function resetVerification() {
+      get('lab-outcome').textContent = '';
+      get('lab-outcome').className = '';
+      get('lab-next').hidden = true;
+      get('lab-decisions').hidden = false;
+      get('lab-question').textContent = 'Can this page pass the recheck?';
+    }
+    get('lab-next').onclick = () => {
+      get('lab-copy').textContent = lab.querySelector('.lab-link').textContent;
+      get('lab-version').textContent = 'Staging · Fix 2';
+      resetVerification();
+      showStage(2);
+    };
+    get('lab-reset').onclick = () => {
+      get('lab-pages').innerHTML = originalPages;
+      lab.querySelectorAll('input').forEach(input => { input.checked = false; });
+      resetVerification();
+      showStage(0);
+    };
+
     const brandMotion = document.getElementById('brand-motion');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
