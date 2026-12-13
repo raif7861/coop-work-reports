@@ -1,17 +1,233 @@
 <!doctype html>
 <html lang="en">
 <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <meta name="description" content="Raaif Rizwan’s Fall 2026 University of Guelph co-op work-term report at Freedom Mobile is coming soon.">
- <title>Fall 2026 · Raaif Rizwan</title>
- <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
- <link rel="stylesheet" href="styles.css?v=6">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Raaif Rizwan’s Fall 2026 University of Guelph co-op work-term report on web migration QA at Freedom Mobile and Videotron.">
+  <title>Fall 2026 · Raaif Rizwan</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="report.js" defer></script>
+  <style>
+    .qa-figure {
+      margin: 0;
+      color: #20212a;
+      background: #f6f3ee;
+      border: 1px solid #e1dcd2;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .qa-steps {
+      display: grid;
+      gap: .8rem;
+      list-style: none;
+      margin: 0;
+      padding: clamp(1rem, 4vw, 2rem);
+    }
+    .qa-steps li {
+      display: grid;
+      gap: .25rem;
+      padding: .85rem 1rem;
+      color: #20212a;
+      background: #fff;
+      border: 1px solid #e1dcd2;
+      border-radius: .5rem;
+    }
+    .qa-steps strong { color: #842637; }
+    .qa-figure figcaption {
+      padding: .8rem 1rem;
+      color: #34343d;
+      background: #eee8de;
+    }
+    .brand-banner {
+      position: relative;
+      display: grid;
+      overflow: hidden;
+      color: #fff;
+      background: #17212e;
+    }
+    .brand-banner > input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    .brand-banner > label {
+      justify-self: end;
+      cursor: pointer;
+      padding: .35rem .75rem;
+      margin: .45rem clamp(.65rem, 3vw, 1.5rem);
+      border: 1px solid #9ca7b6;
+      border-radius: 999px;
+      font-size: .72rem;
+      line-height: 1.3;
+    }
+    .brand-banner > input:focus-visible + label { outline: 2px solid #fff; outline-offset: 2px; }
+    .brand-banner .resume-label,
+    #pause-brands:checked + label .pause-label { display: none; }
+    #pause-brands:checked + label .resume-label { display: inline; }
+    .brand-window { overflow: hidden; container-type: inline-size; }
+    .brand-track {
+      display: flex;
+      width: max-content;
+      animation: brand-slide 38s linear infinite;
+    }
+    .brand-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: max(100cqw, 25rem);
+    }
+    .brand-panel {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding: 1rem .7rem;
+      min-height: clamp(5.5rem, 11vw, 8rem);
+      font-size: clamp(1.25rem, 4vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+    .brand-freedom { background: #ff6b00; color: #152944; }
+    .brand-freedom small { margin-top: .14em; font-size: .55em; font-weight: 750; letter-spacing: .015em; }
+    .brand-videotron { background: #ffdb00; color: #191811; }
+    .brand-fizz { background: #90e647; color: #17341f; }
+    #pause-brands:checked ~ .brand-window .brand-track { animation-play-state: paused; }
+    @keyframes brand-slide {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-banner > input, .brand-banner > label, .brand-group[aria-hidden="true"] { display: none; }
+      .brand-track, .brand-group { width: 100%; }
+      .brand-track { animation: none; }
+      .brand-panel { font-size: clamp(.9rem, 4vw, 2.6rem); }
+    }
+    @media print {
+      .qa-figure { break-inside: avoid; }
+      .brand-banner { display: none; }
+    }
+  </style>
 </head>
 <body>
- <header><a class="brand" href="index.html"><span>RR</span>Raaif Rizwan</a><div class="term-control"><label for="term">Work term</label><select id="term"><option value="index.html">Summer 2026 · Freedom Mobile</option><option value="fall-2026.html" selected>Fall 2026 · Freedom Mobile</option></select></div></header>
- <main class="term-placeholder"><section class="term-placeholder-card"><div><p class="eyebrow">University of Guelph · Work term 02 · September–December 2026</p><h1>Same company.<br><span>A new chapter.</span></h1><p class="intro">I am continuing at Freedom Mobile through December 2026. This report will be added once the term’s responsibilities, outcomes and reflections are ready.</p><a class="read-link" href="index.html">Read my Summer 2026 report <span aria-hidden="true">→</span></a></div><div class="term-number" aria-hidden="true"><span>02</span><small>Fall 2026</small></div></section></main>
- <footer><span>Raaif Rizwan · University of Guelph</span><span>Work-term report · Fall 2026</span><a href="index.html">Summer report →</a></footer>
- <script>document.getElementById('term').addEventListener('change',event=>{window.location.href=event.target.value;});</script>
+  <a class="skip" href="#report">Skip to report</a>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <header id="top">
+    <a class="brand" href="#top"><span>RR</span>Raaif Rizwan</a>
+    <div class="term-control">
+      <label for="term">Work term</label>
+      <select id="term">
+        <option value="index.html">Summer 2026 · Freedom Mobile</option>
+        <option value="fall-2026.html" selected>Fall 2026 · Freedom Mobile</option>
+      </select>
+    </div>
+  </header>
+  <div class="brand-banner" role="group" aria-label="Quebecor telecommunications brands">
+      <input type="checkbox" id="pause-brands" aria-label="Pause banner animation">
+      <label for="pause-brands"><span class="pause-label">Pause banner</span><span class="resume-label" aria-hidden="true">Resume banner</span></label>
+      <div class="brand-window">
+        <div class="brand-track">
+          <div class="brand-group">
+            <div class="brand-panel brand-freedom">Freedom <small>Mobile</small></div>
+            <div class="brand-panel brand-videotron">Vidéotron</div>
+            <div class="brand-panel brand-fizz">Fizz</div>
+          </div>
+          <div class="brand-group" aria-hidden="true">
+            <div class="brand-panel brand-freedom">Freedom <small>Mobile</small></div>
+            <div class="brand-panel brand-videotron">Vidéotron</div>
+            <div class="brand-panel brand-fizz">Fizz</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">University of Guelph · Work term 02 · September–December 2026</p>
+        <h1>Checking what<br><span>changes in a migration.</span></h1>
+        <p class="intro">I continued at Freedom Mobile in the fall and built a way to compare live and rebuilt Videotron pages before they went public.</p>
+        <a class="read-link" href="#report">Read my work-term report <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="qa-figure">
+        <ol class="qa-steps">
+          <li><strong>Compare</strong><span>Check the live page against the Drupal staging version.</span></li>
+          <li><strong>Review</strong><span>Look at changes to content, media, forms, and layout.</span></li>
+          <li><strong>Verify</strong><span>Run the comparison again after a fix.</span></li>
+        </ol>
+        <figcaption>My migration QA workflow</figcaption>
+      </figure>
+    </section>
+    <div class="report-layout" id="report">
+      <aside>
+        <p class="eyebrow">In this report</p>
+        <nav aria-label="Report sections">
+          <a href="#employer">The placement</a>
+          <a href="#migration">Migration QA</a>
+          <a href="#learning">Learning goals</a>
+          <a href="#conclusion">Looking ahead</a>
+          <a href="#acknowledgements">Acknowledgements</a>
+        </nav>
+        <a class="print-link" href="#" id="print-report">Print report</a>
+      </aside>
+      <div class="report-content">
+        <section id="introduction" class="opening" aria-label="Introduction">
+          <p class="eyebrow">Introduction</p>
+          <p>In the summer, I helped build Intron with other interns and wrote a Playwright tool to compare links on live and staging pages. When I stayed on for a second work term, that link checker gave me a starting point for a bigger question. How could we tell whether a page rebuilt in Drupal still gave customers the information and controls they relied on?</p>
+          <p>I built a comparison workflow to help answer that question. This report describes how I checked the rebuilt pages, decided which differences needed a closer look, and shared what I found so someone else could act on it.</p>
+        </section>
+        <section id="employer" class="report-section">
+          <div class="section-number" aria-hidden="true">01</div>
+          <div class="section-body">
+            <h2>Where I worked</h2>
+            <p>I continued as a Software Engineering Intern at Freedom Mobile on the Web Evolution team supporting Videotron. Both companies operate in Canadian telecommunications. My work focused on Videotron’s customer-facing website, where people use pages for things like finding product information and getting help with their devices.</p>
+            <p>The team was migrating web content to Drupal. The live site gave us a reference for what customers could already see. Staging gave us a place to check the rebuilt pages before they were published.</p>
+          </div>
+        </section>
+        <section id="migration" class="report-section">
+          <div class="section-number" aria-hidden="true">02</div>
+          <div class="section-body">
+            <h2>Checking the Drupal migration</h2>
+            <h3>From individual links to page comparisons</h3>
+            <p>I built a workflow with TypeScript, Node.js, and Playwright to open corresponding live and staging pages and compare them. I checked English and French pages across desktop, tablet, and mobile sizes. I wanted more practice with Playwright because it let me test how pages behaved in a browser and repeat the same steps across a batch. TypeScript and Node.js let me organize those checks and write the results into reports. The comparison covered page text, links, images, embedded media, forms, and layout. I added batch runs and CSV and HTML reports so I could review several pages together and come back to individual results when a fix needed checking.</p>
+            <h3>Deciding what to flag</h3>
+            <p>A page could look slightly different in staging because a line wrapped differently or an element shifted by a few pixels. Those changes could show up alongside issues that mattered to a customer, like a missing image or form. I used CSS normalization, configurable ignore zones, and screenshot comparison tolerances to reduce repeat flags. I still looked through the results when a difference could affect what someone saw or could do on the page.</p>
+            <h3>Following a finding through to a fix</h3>
+            <p>I used the reports alongside Jira to record the page, what I expected to see, and what looked different in staging. After a fix, I could run the same comparison again and check the original issue. Across the term, my QA work covered more than 2,000 English and French pages that went live.</p>
+          </div>
+        </section>
+        <section id="learning" class="report-section">
+          <div class="section-number" aria-hidden="true">03</div>
+          <div class="section-body">
+            <h2>My learning goals and reflections</h2>
+            <h3>1. Technological literacy</h3>
+            <p>I wanted to get more comfortable using browser automation on a real migration. In school, I had written code and tested my own changes. Here, the pages and content already existed, and I needed the same check to work across different layouts, languages, and screen sizes. Turning the Summer link checker into a workflow I could rerun after a fix was the clearest sign of progress for me. I want to keep improving how I choose which checks to automate and which results need a manual review.</p>
+            <h3>2. Problem solving</h3>
+            <p>I wanted to get better at telling the difference between a migration defect and an expected difference. The hardest part was finding a sensible limit for what the comparison should ignore. An ignore zone could remove a recurring false positive, but it could also hide a real issue if it covered too much of the page. Next time, I’d start with a small set of pages with known issues and use them to check the rules before expanding to a large batch.</p>
+            <h3>3. Integrative communication</h3>
+            <p>I wanted my QA findings to be clear enough for another developer to reproduce. I got better at writing Jira tickets with the affected page, the expected behaviour, and what had changed. The comparison report also gave me a record to use when checking the fix. Next time, I’d bring up ambiguous differences earlier so the team can decide whether a change was intentional before spending time investigating it.</p>
+          </div>
+        </section>
+        <section id="conclusion" class="report-section">
+          <div class="section-number" aria-hidden="true">04</div>
+          <div class="section-body">
+            <h2>What I’ll carry forward</h2>
+            <p>I met the main targets I set for the term. I built a repeatable workflow, made the results easier to review, and used the reports to communicate and recheck issues. I still have room to improve how early I test the comparison rules and raise unclear findings. My biggest takeaway was that QA starts with understanding what people need a page to do. Once I understood that, it was easier to decide what to test, when to look at a result myself, and what to explain in a ticket. In my next role, I want to apply that approach earlier by choosing representative cases and agreeing on what counts as an issue before running checks at scale.</p>
+          </div>
+        </section>
+        <section id="acknowledgements" class="report-section">
+          <div class="section-number" aria-hidden="true">05</div>
+          <div class="section-body">
+            <h2>Acknowledgements</h2>
+            <p>Thank you to Dmitry and the Web Evolution team for supporting me through both work terms and giving me the chance to build on my Summer work.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <span>Raaif Rizwan · University of Guelph</span>
+    <span>Personal co-op report · Fall 2026</span>
+    <a href="index.html">Summer report →</a>
+  </footer>
 </body>
 </html>
