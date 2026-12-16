@@ -229,6 +229,14 @@
             <p>I built a workflow with TypeScript, Node.js, and Playwright to open corresponding live and staging pages and compare them. I checked English and French pages across desktop, tablet, and mobile sizes. I wanted more practice with Playwright because it let me test how pages behaved in a browser and repeat the same steps across a batch. TypeScript and Node.js let me organize those checks and write the results into reports. The comparison covered page text, links, images, embedded media, forms, and layout. I added batch runs and CSV and HTML reports so I could review several pages together and come back to individual results when a fix needed checking.</p>
             <h3>Deciding what to flag</h3>
             <p>A page could look slightly different in staging because a line wrapped differently or an element shifted by a few pixels. Those changes could show up alongside issues that mattered to a customer, like a missing image or form. I used CSS normalization, configurable ignore zones, and screenshot comparison tolerances to reduce repeat flags. I still looked through the results when a difference could affect what someone saw or could do on the page.</p>
+            <figure style="margin:1.5rem 0;padding:1rem;border:1px solid currentColor;border-radius:.75rem">
+              <ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:1rem;list-style:none;padding:0;margin:0 0 .75rem">
+                <li style="padding:.65rem;border-inline-start:3px solid currentColor"><strong>1. Compare</strong><br>Run the same checks on the live and staging pages.</li>
+                <li style="padding:.65rem;border-inline-start:3px solid currentColor"><strong>2. Review</strong><br>Separate expected differences from defects and document what needs fixing.</li>
+                <li style="padding:.65rem;border-inline-start:3px solid currentColor"><strong>3. Verify</strong><br>Run the comparison again after a fix to confirm the issue is gone.</li>
+              </ol>
+              <figcaption><strong>Figure 1.</strong> How I took a migration finding from the first comparison through to a verified fix.</figcaption>
+            </figure>
             <h3>Following a finding through to a fix</h3>
             <p>I used the reports alongside Jira to record the page, what I expected to see, and what looked different in staging. After a fix, I could run the same comparison again and check the original issue. Across the term, my QA work covered more than 2,000 English and French pages that went live.</p>
           </div>
@@ -249,7 +257,7 @@
           <div class="section-number" aria-hidden="true">04</div>
           <div class="section-body">
             <h2>What I’ll carry forward</h2>
-            <p>I met the main targets I set for the term. I built a repeatable workflow, made the results easier to review, and used the reports to communicate and recheck issues. I still have room to improve how early I test the comparison rules and raise unclear findings. My biggest takeaway was that QA starts with understanding what people need a page to do. Once I understood that, it was easier to decide what to test, when to look at a result myself, and what to explain in a ticket. In my next role, I want to apply that approach earlier by choosing representative cases and agreeing on what counts as an issue before running checks at scale.</p>
+            <p>I met my browser automation goal by building a workflow I could run again after a fix. I also met my communication goal by documenting what changed and what a teammate needed to reproduce the issue. My problem-solving goal was still a work in progress: I got better at telling expected differences from defects, but I want to test the comparison rules on representative pages and raise ambiguous findings earlier. My biggest takeaway was that QA starts with understanding what people need a page to do. Once I understood that, it was easier to decide what to test, when to look at a result myself, and what to explain in a ticket. In my next role, I want to apply that approach earlier by choosing representative cases and agreeing on what counts as an issue before running checks at scale.</p>
           </div>
         </section>
         <section id="acknowledgements" class="report-section">
